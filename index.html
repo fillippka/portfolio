@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fillippka — UI/UX Дизайнер</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Подключаем шрифт Unbounded -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Главный контейнер -->
+    <div class="main-container">
+        
+        <!-- Навигация -->
+        <nav class="navbar">
+        <a href="index.html" class="nav-link" id="nav-home">Главная</a>
+        <a href="projects.html" class="nav-link" id="nav-projects">Проекты</a>
+        </nav>
+
+        <!-- Шапка (Hero) -->
+    <header class="hero">
+        <h1 class="hero-title">
+            Привет,<br>я Fillippka 
+            <img src="hi.png" alt="wave" class="wave-icon">
+        </h1>
+        <p class="hero-subtitle">проектирую удобные интерфейсы<br>и создаю визуальные решения для цифровых продуктов</p>
+    </header>
+
+        <!-- Блок проектов -->
+<section id="projects" class="projects-section">
+    <div class="section-header">
+        <h2 class="section-title">
+            <img src="assets/folder-icon.svg" alt="icon" class="icon"> 
+            Мои проекты
+        </h2>
+        <a href="projects.html" class="view-all">
+            Смотреть все 
+            <img src="assets/next-icon.svg" alt="arrow" class="arrow-icon arrow-right-sm">
+        </a>
+    </div>
+
+<div class="carousel-wrapper">
+    <div class="projects-grid" id="projectsGrid">
+    <!-- Карточка 1: Игра -->
+    <a href="#" class="project-card">
+        <img src="assets/game-preview.png" alt="Always Wanna Fly">
+        <div class="card-arrow"><img src="assets/next-icon.svg" alt="arrow" class="card-arrow-icon"></div>
+    </a>
+    
+    <!-- Карточка 2: Клиника -->
+    <a href="#" class="project-card">
+        <img src="assets/clinic-preview.png" alt="Clinic Landing">
+        <div class="card-arrow"><img src="assets/next-icon.svg" alt="arrow" class="card-arrow-icon"></div>
+    </a>
+
+    <!-- ДУБЛИ ДЛЯ КАРУСЕЛИ -->
+    <a href="#" class="project-card">
+        <img src="assets/game-preview.png" alt="Always Wanna Fly">
+        <div class="card-arrow"><img src="assets/next-icon.svg" alt="arrow" class="card-arrow-icon"></div>
+    </a>
+    <a href="#" class="project-card">
+        <img src="assets/clinic-preview.png" alt="Clinic Landing">
+        <div class="card-arrow"><img src="assets/next-icon.svg" alt="arrow" class="card-arrow-icon"></div>
+    </a>
+</div>
+
+
+    <!-- А стрелки идут ПОСЛЕ карточек, чтобы они ложились поверх них -->
+    <div class="carousel-arrows">
+        <img src="assets/scroll-icon.svg" alt="left" class="carousel-arrow arrow-left">
+        <img src="assets/scroll-icon.svg" alt="right" class="carousel-arrow arrow-right">
+    </div>
+    
+</section>
+
+        <!-- Нижний ряд: Навыки и Контакты -->
+        <div class="bottom-row">
+            <!-- Навыки -->
+            <section class="skills-section glass-panel">
+                <h2 class="section-title">
+                    <img src="assets/skills-icon.svg" alt="icon" class="icon"> 
+                    Навыки
+                </h2>
+                <div class="skills-list">
+                    <div class="skill-item"><img src="assets/figma-icon.svg" alt="Figma"> Figma</div>
+                    <div class="skill-item"><img src="assets/photoshop-icon.svg" alt="Photoshop"> Photoshop</div>
+                    <div class="skill-item"><img src="assets/illustrator-icon.svg" alt="Illustrator"> Illustrator</div>
+                    <div class="skill-item"><img src="assets/blender-icon.svg" alt="Blender"> Blender</div>
+                    <div class="skill-item"><img src="assets/uxui-icon.svg" alt="UX/UI"> UX / UI</div>
+                    <div class="skill-item"><img src="assets/code-icon.svg" alt="Code"> Code</div>
+                </div>
+            </section>
+
+           <!-- Контакты -->
+        <section class="contacts-section glass-panel">
+            <h2 class="section-title">
+                <img src="assets/contacts-icon.svg" alt="icon" class="icon"> 
+                Контакты
+            </h2>
+
+            <!-- ВОТ ЭТОТ ДИВ ДОЛЖЕН ОБОРАЧИВАТЬ ВСЕ КОНТАКТЫ -->
+            <div class="contacts-list">
+                <div class="contact-row">
+                    <img src="assets/telegram-icon.svg" alt="TG" class="contact-icon">
+                    <a href="https://t.me/fillippka" class="contact-item" target="_blank">@fillippka</a>
+                </div>
+
+                <div class="contact-row">
+                    <img src="assets/mail-icon.svg" alt="Mail" class="contact-icon">
+                    <a href="#" id="copy-email" class="contact-item" data-email="mfillipof@yandex.ru">mfillipof@yandex.ru </a>
+                </div>
+
+                <div class="contact-row">
+                    <img src="assets/phone-icon.svg" alt="Phone" class="contact-icon">
+                    <a href="tel:+89105993944" class="contact-item">8 910 599 39 44</a>
+                </div>
+            </div>
+        </section>
+        </div>
+
+       
+        <footer class="footer">
+            <span class="year">2026</span>
+            <div class="footer-line"></div>
+            <span class="author">designed by Fillippka</span>
+        </footer>
+
+<script src="script.js"></script>
+</body>
+</html>

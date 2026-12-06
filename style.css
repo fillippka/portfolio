@@ -1,0 +1,601 @@
+/* --- 1. ЦВЕТА И БАЗОВЫЕ НАСТРОЙКИ --- */
+:root {
+    --color-dark: #4C4E65;
+    --color-light: #E2D7CB;
+    
+    /* Делаем фон еще более прозрачным (0.15 вместо 0.3) */
+    --glass-bg: rgba(76, 78, 101, 0); 
+    
+    /* Обводку делаем чуть ярче, чтобы стекло «читалось» */
+    --glass-border: rgba(226, 215, 203, 0); 
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Unbounded', sans-serif; 
+    color: var(--color-light); 
+    
+    background-image: url('assets/Frame 2.png'); 
+    
+    /* --- ИЗМЕНЕНИЯ ЗДЕСЬ --- */
+    background-size: cover; /* Растягиваем фон на весь экран, обрезая лишнее */
+    background-position: center top; /* Центрируем по горизонтали, прижимаем к верху */
+    background-repeat: no-repeat; /* Запрещаем повторение */
+    background-attachment: scroll; /* Фон зафиксирован, контент скроллится поверх него */
+    background-color: #191919; /* Цвет-заглушка (если картинка не загрузится) */
+    /* ---------------------- */
+
+    min-height: 100vh;
+    padding: 40px 0;
+    display: flex;
+    justify-content: center;
+}
+
+.main-container {
+    width: 100%;
+    max-width: 1400px; /* Немного больше, чем 1240, чтобы были отступы по бокам */
+    padding: 0 40px;
+    margin: 0 auto; /* Центрируем по горизонтали */
+}
+
+/* --- 2. НАВИГАЦИЯ (Стекло как в Figma) --- */
+.navbar {
+    display: flex;
+    justify-content: center;
+    align-items: center; /* Центрируем текст по вертикали */
+    gap: 30px;
+    margin-bottom: 60px;
+    padding: 0 40px; /* Убираем вертикальный padding, так как задаем высоту */
+    
+    background: var(--glass-bg);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid var(--glass-border);
+    border-radius: 50px;
+    
+    /* Задаем точные размеры из Figma */
+    width: 500px; 
+    height: 50px; 
+    
+    margin-left: auto;
+    margin-right: auto;
+    box-shadow: inset 2px 2px 4px rgba(255, 255, 255, 0.1), 
+                0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.nav-link {
+    color: var(--color-light);
+    opacity: 0.7; 
+    text-decoration: none;
+    font-size: 14px; /* Размер шрифта в меню */
+    font-weight: 400;
+    transition: opacity 0.3s ease;
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: 100%; /* Чтобы ссылка занимала всю высоту меню для клика */
+}
+
+.nav-link:hover, .nav-link.active {
+    opacity: 1; 
+}
+
+.nav-link.active::after {
+    content: '';
+    position: absolute;
+    bottom: 5px; /* <-- Теперь она будет на 5px выше нижнего края меню */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 4px;
+    height: 4px;
+    background-color: var(--color-light);
+    border-radius: 50%;
+}
+
+/* --- 3. ЗАГОЛОВОК (Из твоего кода) --- */
+.hero {
+    margin-bottom: 60px;
+    margin-top: 40px;
+    margin-left: 40px;
+}
+
+.hero-title {
+    font-family: 'Unbounded', sans-serif;
+    /* Размер шрифта оставляем 72px, как ты говорила ранее */
+    font-size: 72px; 
+    line-height: 1.1; /* Чуть уменьшим межстрочный интервал для компактности */
+    font-weight: 500;
+    margin-bottom: 20px;
+    color: var(--color-light);
+    text-shadow: 0px 4px 10px rgba(0, 0, 0, 0.25);
+    
+    /* Задаем ширину из Figma */
+    max-width: 800px; 
+}
+
+/* Стили для картинки-руки */
+.wave-icon {
+    width: 80px;  /* Размер руки. Подбери под свой заголовок (72px обычно = размеру шрифта) */
+    height: auto; /* Высота подстроится сама */
+    vertical-align: middle; /* Выравниваем по центру строки */
+    margin-left: 10px; /* Небольшой отступ от текста */
+    /* Если рука смотрит не туда или её надо чуть приподнять: */
+    /* transform: translateY(-5px); */
+}
+
+.hero-subtitle {
+    font-size: 18px; /* Размер шрифта для читаемости */
+    line-height: 1.6;
+    color: var(--color-light);
+    opacity: 0.8;
+    font-weight: 300;
+    
+    /* Задаем ширину из Figma (902px), но ограничиваем, 
+       чтобы текст не растягивался на пол-экрана */
+    max-width: 900px; 
+    
+    /* Чтобы текст был слева, как в макете */
+    text-align: left; 
+}
+
+
+
+/* --- 4. БЛОК ПРОЕКТОВ --- */
+.projects-section {
+    margin-bottom: 40px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid var(--glass-border);
+    border-radius: 50px;
+    padding: 40px;
+    position: relative;
+    box-shadow: inset 2px 2px 4px rgba(255, 255, 255, 0.1), 
+                0 10px 30px rgba(0, 0, 0, 0.2);
+    
+    width: 100%;
+    max-width: 1240px; /* Твоя ширина из Figma */
+    margin-left: auto;
+    margin-right: auto;
+    
+    /* Высоту 500px жестко задавать не будем, 
+       так как контент (карточки) может менять её, 
+       но мы зададим минимальную высоту для сохранения пропорций */
+    min-height: 400px; 
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+     overflow: hidden;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+/* Заголовки блоков: 32px из Figma */
+.section-title {
+    font-size: 32px;
+    font-weight: 400;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: var(--color-light);
+    text-shadow: 0px 4px 10px rgba(0, 0, 0, 0.25);
+}
+
+.icon {
+    width: 35px; 
+    height: 35px;
+    filter: brightness(0) saturate(100%) invert(90%) sepia(10%) saturate(500%) hue-rotate(340deg); 
+}
+
+/* Кнопка "Смотреть все" */
+.view-all {
+    color: #E2D7CB; 
+    text-decoration: none;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    margin-right: 10px;
+    gap: 10px; 
+    transition: color 0.3s ease; 
+}
+
+/* При наведении меняем только цвет текста */
+.view-all:hover {
+    color: var(--color-dark); 
+}
+
+/* Стрелка "Смотреть все" */
+.arrow-icon {
+    width: 15px; 
+    height: 15px;
+    rotate: -90deg; /* Твой поворот */
+    filter: brightness(0) saturate(100%) invert(90%) sepia(10%) saturate(500%) hue-rotate(340deg); 
+    transition: filter 0.3s ease, transform 0.3s ease; /* Добавили анимацию для transform */
+}
+
+/* При наведении на кнопку: стрелка темнеет и сдвигается вправо */
+.view-all:hover .arrow-icon {
+    filter: brightness(0) saturate(100%) invert(31%) sepia(11%) saturate(1000%) hue-rotate(200deg);
+    /* Так как у нас стоит rotate: -90deg, то для сдвига вправо (визуально) 
+       нужно использовать translateY. Но проще использовать translateX, 
+       и он сработает относительно оси X элемента до поворота. */
+    transform: translateY(10px); 
+}
+
+
+
+
+/* Карточка */
+.project-card {
+    /* Делаем карточки фиксированной ширины (например, 48%), чтобы две влезали в экран */
+    flex: 0 0 calc(50% - 10px); 
+    position: relative;
+    border-radius: 30px; 
+    overflow: hidden;
+    display: block;
+    aspect-ratio: 16 / 10;
+    background: rgba(0,0,0,0.2);
+}
+
+/* Фиолетовый слой */
+.project-card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Твой фиолетовый цвет с прозрачностью (подбери opacity на вкус) */
+    background-color: rgba(44, 7, 87, 0.4); 
+    transition: opacity 0.3s ease; /* Плавное исчезновение */
+    z-index: 1; /* Слой поверх картинки, но под кружком (у которого z-index: 2) */
+    pointer-events: none; /* Чтобы слой не мешал кликам по карточке */
+}
+
+/* При наведении на карточку слой исчезает */
+.project-card:hover::after {
+    opacity: 0;
+}
+
+.project-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.project-card:hover img {
+    transform: scale(1.05);
+}
+
+/* --- Кружок со стрелкой на карточке --- */
+.project-card .card-arrow {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+    background: transparent;
+    border: 2px solid var(--color-dark);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2;
+}
+
+/* --- Сама стрелка внутри кружка --- */
+.project-card .card-arrow img.card-arrow-icon {
+    width: 35px;
+    height: 35px;
+    filter: brightness(0) saturate(100%) invert(31%) sepia(11%) saturate(1000%) hue-rotate(200deg);
+    transform: rotate(225deg); /* Твой угол */
+    transition: transform 0.3s ease; /* Плавность для анимации */
+}
+
+/* --- Анимация при наведении на карточку --- */
+.project-card:hover .card-arrow img.card-arrow-icon {
+    transform: rotate(145deg) scale(1); /* Сдвиг по диагонали */
+}
+
+
+.projects-grid {
+    display: flex;
+    gap: 20px;
+    transition: transform 0.5s ease;
+    /* Убираем padding, если он был */
+}
+
+
+.carousel-wrapper {
+    overflow: hidden;
+    /* Делаем обёртку уже, чем плашка, чтобы скрыть края карточек */
+    width: calc(100% - 120px); /* Отнимаем место для стрелок по бокам */
+    margin: 0 auto; /* Центрируем обёртку внутри плашки */
+    /* Убираем padding, который был раньше, он тут не нужен */
+    padding: 0; 
+}
+
+/* Контейнер для боковых стрелок */
+.carousel-arrows {
+    position: absolute;
+    top: 50%; /* Центрируем по вертикали */
+    left: 0;
+    width: 100%;
+    transform: translateY(-50%); 
+    display: flex;
+    justify-content: space-between;
+    pointer-events: none; 
+    z-index: 10;
+    padding: 0 30px;
+}
+
+/* Сами боковые стрелки */
+.carousel-arrow {
+    width: 40px; 
+    height: 40px; 
+    cursor: pointer;
+    filter: brightness(0) saturate(100%) invert(90%) sepia(10%) saturate(500%) hue-rotate(340deg); /* Светлый цвет */
+    opacity: 0.7;
+    transition: all 0.3s ease; /* Анимируем всё: цвет, прозрачность, трансформацию */
+    pointer-events: auto; 
+}
+
+/* Общая анимация при наведении (цвет и яркость) */
+.carousel-arrow:hover {
+    opacity: 1; 
+    filter: brightness(0) saturate(100%) invert(31%) sepia(11%) saturate(1000%) hue-rotate(200deg); /* Темнеет */
+}
+
+/* Левая стрелка: поворот + сдвиг влево */
+.arrow-left {
+    transform: rotate(-180deg); 
+}
+.arrow-left:hover {
+    transform: rotate(-180deg) translateX(10px); /* Сдвигается влево */
+}
+
+/* Правая стрелка: поворот + сдвиг вправо */
+.arrow-right {
+    transform: rotate(360deg); 
+}
+.arrow-right:hover {
+    transform: rotate(360deg) translateX(10px); /* Сдвигается вправо */
+}
+
+
+/* --- 5. НИЖНИЙ РЯД (Навыки и Контакты) --- */
+.bottom-row {
+    display: grid;
+    /* Задаем две колонки: первая чуть больше (740px), вторая меньше (430px) */
+    grid-template-columns: 1.6fr 1fr; 
+    gap: 30px;
+    margin-bottom: 40px;
+    align-items: start; /* Блоки не будут растягиваться по высоте */
+    
+    /* Центрируем этот ряд */
+    max-width: 1240px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.glass-panel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid var(--glass-border);
+    border-radius: 50px;
+    padding: 40px;
+    box-shadow: inset 2px 2px 4px rgba(255, 255, 255, 0.1), 
+                0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.skills-section {
+    /* Ширину 740px жестко не задаем, ее контролирует grid */
+    padding: 30px; /* Уменьшим паддинг, чтобы влезло больше контента */
+    min-height: 270px; /* Твоя высота из макета */
+}
+
+/* Список навыков */
+.skills-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 30px;
+    margin-left: 30px;
+    justify-content: flex-start; /* Прижимаем к левому краю (или center для центрирования) */
+    align-items: center; /* Выравниваем плашки по высоте */
+}
+
+/* Плашки навыков: 20px шрифт, 30px радиус, 1px обводка */
+.skill-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-size: 20px; 
+    padding: 10px 20px;
+    border-radius: 30px; 
+    border: 1px solid var(--color-light); 
+    color: var(--color-light);
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.skill-item img {
+    width: 35px;  /* Жестко задаем ширину */
+    height: 35px; /* Жестко задаем высоту */
+    object-fit: contain; /* Запрещаем искажать пропорции */
+    flex-shrink: 0; /* Запрещаем иконке сжиматься, если мало места */
+    filter: brightness(0) saturate(100%) invert(90%) sepia(10%) saturate(500%) hue-rotate(340deg);
+}
+
+/* --- ИНДИВИДУАЛЬНАЯ КОРРЕКЦИЯ --- */
+
+/* Figma (кажется мелкой) - увеличиваем */
+.skill-item img[src*="figma"] {
+    transform: scale(1.2); 
+}
+
+/* Photoshop (кажется крупной) - уменьшаем */
+.skill-item img[src*="photoshop"] {
+    transform: scale(1.0); 
+}
+
+/* Illustrator (кажется крупной) - уменьшаем */
+.skill-item img[src*="illustrator"] {
+    transform: scale(1.0); 
+}
+
+/* Blender (кажется мелкой) - увеличиваем */
+.skill-item img[src*="blender"] {
+    transform: scale(1.20); 
+}
+
+/* UX/UI (кажется нормальной, но можно чуть подправить) */
+.skill-item img[src*="uxui"] {
+    transform: scale(1.20); 
+}
+
+/* Code (кажется мелкой) - увеличиваем */
+.skill-item img[src*="code"] {
+    transform: scale(1.20); 
+}
+
+/* --- 5. НИЖНИЙ РЯД (Навыки и Контакты) --- */
+/* ... (начало блока .bottom-row и .glass-panel оставь без изменений) ... */
+
+
+
+
+/* --- КОНТАКТЫ --- */
+
+.contacts-section {
+    /* Ширину 430px жестко не задаем, ее контролирует grid */
+    padding: 30px;
+    min-height: 335px; /* Твоя высота из макета */
+}
+
+
+.contacts-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px; 
+    margin-top: 30px; 
+    align-items: flex-start; /* Прижимаем все плашки к левому краю */
+}
+
+/* Контейнер для одной строки контакта (иконка + плашка) */
+.contact-row {
+    display: flex;
+    align-items: center; /* Выравниваем иконку и плашку по центру */
+    gap: 25px; /* Расстояние между иконкой и плашкой */
+}
+
+/* Сама иконка (теперь она вне плашки) */
+.contact-icon {
+    width: 35px;
+    height: 35px;
+    filter: brightness(0) saturate(100%) invert(90%) sepia(10%) saturate(500%) hue-rotate(340deg); /* Светлый цвет */
+    flex-shrink: 0; /* Чтобы иконка не сжималась */
+}
+
+/* Плашка с текстом (ссылка) */
+.contact-item {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    font-size: 20px; 
+    color: #E2D7CB; /* Светлый текст */
+    background: rgba(226, 215, 203, 0.2); 
+    padding: 15px 20px; 
+    border-radius: 30px; 
+    transition: background 0.3s, color 0.3s; /* Плавный переход цвета */
+    width: fit-content; 
+}
+
+/* Эффект при наведении: плашка светлее, текст темный */
+.contact-item:hover {
+    background: rgba(226, 215, 203, 0.5); /* Плашка становится светлее */
+    color: #4C4E65; /* Текст становится темным */
+}
+
+
+
+
+.footer {
+    display: flex;
+    align-items: center; /* Выравниваем по центру по вертикали */
+    flex-wrap: nowrap; /* ЗАПРЕЩАЕМ перенос на новую строку */
+    gap: 20px; /* Расстояние между элементами */
+    color: var(--color-light);
+    opacity: 100%;
+    font-size: 14px;
+    margin-top: 40px;
+    padding-bottom: 20px;
+    width: 100%; /* Занимаем всю ширину контейнера */
+}
+
+.footer-line {
+    flex-grow: 1; /* Линия растягивается на все свободное место */
+    height: 3px;
+    border-radius: 10px;
+    background: var(--color-light);
+    opacity: 100%;
+    /* Добавляем минимальную ширину, чтобы линия не исчезала */
+    min-width: 50px; 
+}
+
+/* --- 7. АДАПТИВНОСТЬ --- */
+@media (max-width: 768px) {
+    .main-container {
+        padding: 0 20px;
+    }
+    
+    .hero-title {
+        font-size: 42px;
+    }
+    
+   .projects-grid {
+    display: flex;
+    gap: 20px;
+   flex-direction: column;
+}
+    .bottom-row {
+        grid-template-columns: 1fr;
+    }
+    
+    .projects-section, .glass-panel {
+        padding: 25px; /* Уменьшаем отступы на мобилке */
+    }
+    
+    .footer {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .footer-line {
+        display: none;
+    }
+    
+    .carousel-arrow {
+        display: none; 
+    }
+    
+    .section-title {
+        font-size: 24px; /* Уменьшаем заголовки на телефоне */
+    }
+    
+    .skill-item, .contact-item {
+        font-size: 16px; /* Уменьшаем текст навыков на телефоне */
+    }
+}
